@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -14,17 +15,21 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 140px; user-select: none; }
-    header { background-color: var(--primary-color); color: white; text-align: center; padding: 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    header h1 { font-size: 1.1rem; margin-bottom: 2px; }
-    .promo-banner { font-size: 0.78rem; background: rgba(255, 255, 255, 0.2); padding: 2px 6px; border-radius: 10px; display: inline-block; }
+    header { background-color: var(--primary-color); color: white; padding: 10px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .header-inner { max-width: 600px; margin: 0 auto; }
+    header h1 { font-size: 1.08rem; text-align: center; white-space: nowrap; line-height: 1.25; }
+    .header-bottom-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+    .promo-banner { font-size: 0.76rem; background: rgba(255, 255, 255, 0.22); padding: 4px 10px; border-radius: 10px; display: inline-block; white-space: nowrap; }
+    .btn-settings { flex-shrink: 0; white-space: nowrap; background: rgba(255, 255, 255, 0.24); color: white; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 8px; padding: 5px 11px; font-size: 0.8rem; font-weight: bold; cursor: pointer; transition: background 0.15s; }
+    .btn-settings:active { background: rgba(255, 255, 255, 0.38); }
     .container { max-width: 600px; margin: 0 auto; padding: 8px; }
     
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .item-card { background: var(--card-bg); border-radius: 10px; padding: 8px 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e0e0e0; }
+    .item-card { background: var(--card-bg); border-radius: 10px; padding: 8px 9px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e0e0e0; }
     
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .item-name { font-size: 0.88rem; font-weight: bold; }
-    .item-subtotal { font-size: 0.82rem; font-weight: bold; color: #1a73e8; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; }
+    .item-name { font-size: 0.84rem; font-weight: bold; white-space: nowrap; letter-spacing: -0.02em; }
+    .item-subtotal { font-size: 0.78rem; font-weight: bold; color: #1a73e8; white-space: nowrap; flex-shrink: 0; }
 
     .card-selectors { display: flex; gap: 6px; align-items: center; }
     .selector-col { flex: 1; display: flex; flex-direction: column; gap: 2px; }
@@ -53,12 +58,113 @@
     .btn { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
     .btn-clear { background-color: #90a4ae; color: white; }
     .btn-checkout { background-color: #2e7d32; color: white; }
+
+    /* 後台單價設定彈出視窗樣式 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      background: var(--primary-color);
+      color: white;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .modal-body {
+      padding: 12px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .price-setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .price-setting-row:last-child { border-bottom: none; }
+    .price-setting-name { font-size: 0.92rem; font-weight: bold; color: #333; }
+    .price-input-wrap { display: flex; align-items: center; gap: 4px; font-weight: bold; color: var(--primary-color); }
+    .price-setting-input {
+      width: 78px;
+      padding: 6px 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: right;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .price-setting-input:focus { outline: none; border-color: var(--primary-color); background: #fff; }
+    .modal-footer {
+      padding: 10px 16px;
+      background: #f8f9fa;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-reset-default { background: #ef6c00; color: white; font-size: 0.82rem; padding: 8px 10px; flex: 1.1; }
+    .btn-cancel { background: #90a4ae; color: white; font-size: 0.85rem; padding: 8px 10px; flex: 0.9; }
+    .btn-save { background: #2e7d32; color: white; font-size: 0.85rem; padding: 8px 10px; flex: 1.1; }
+
+    /* 自訂提示框樣式（取代原生 alert 以確保相容性） */
+    .toast-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(33, 33, 33, 0.92);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      z-index: 9999;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      display: none;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>🥟 包子饅頭 POS 收銀機</h1>
-    <div class="promo-banner">優惠：滿 10 顆送 1 顆</div>
+    <div class="header-inner">
+      <h1>🥟 包子饅頭 POS 收銀機</h1>
+      <div class="header-bottom-row">
+        <div class="promo-banner">優惠：滿 10 顆送 1 顆</div>
+        <button class="btn-settings" onclick="openSettings()">⚙️ 後台設定</button>
+      </div>
+    </div>
   </header>
   <div class="container">
     <div id="menu-container" class="menu-grid"></div>
@@ -92,8 +198,31 @@
       </div>
     </div>
   </div>
+
+  <!-- 後台單價設定彈出視窗 -->
+  <div id="admin-modal" class="modal-overlay" onclick="if(event.target === this) closeAdminModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>⚙️ 後台管理 - 產品單價設定</span>
+        <button class="modal-close" onclick="closeAdminModal()" aria-label="關閉">✕</button>
+      </div>
+      <div id="admin-price-list" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-reset-default" onclick="restoreDefaultPrices()">恢復預設單價</button>
+        <button class="btn btn-cancel" onclick="closeAdminModal()">取消</button>
+        <button class="btn btn-save" onclick="saveAdminPrices()">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示訊息框 -->
+  <div id="toast-modal" class="toast-modal"></div>
+
   <script>
-    const items = [
+    const STORAGE_KEY = 'baozi_pos_custom_prices_v1';
+
+    // 預設商品清單資料
+    const defaultItems = [
       { id: 'item1', name: '白饅頭', price: 17 },
       { id: 'item2', name: '無糖饅頭', price: 17 },
       { id: 'item3', name: '黑糖饅頭', price: 20 },
@@ -109,10 +238,41 @@
       { id: 'item13', name: '肉包', price: 28 }
     ];
 
+    // 載入儲存的自訂單價（若無則使用預設單價）
+    function loadItems() {
+      let savedPrices = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) savedPrices = JSON.parse(raw);
+      } catch (e) {
+        console.warn('無法讀取 localStorage:', e);
+      }
+      return defaultItems.map(item => {
+        const customPrice = savedPrices[item.id];
+        return {
+          ...item,
+          price: (typeof customPrice === 'number' && customPrice >= 1) ? customPrice : item.price
+        };
+      });
+    }
+
+    let items = loadItems();
+
     const state = {};
     items.forEach(item => { state[item.id] = 0; });
     let selectedGifts = [];
 
+    // 顯示提示訊息
+    function showToast(msg) {
+      const toast = document.getElementById('toast-modal');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 1800);
+    }
+
+    // 渲染商品選單卡片
     function renderMenu() {
       const container = document.getElementById('menu-container');
       container.innerHTML = '';
@@ -145,11 +305,13 @@
       });
     }
 
+    // 更新單項數量
     function updateQty(itemId, value) {
       state[itemId] = parseInt(value, 10);
       calculateTotal();
     }
 
+    // 計算總數、總金額與贈品資格
     function calculateTotal() {
       let totalQty = 0, totalPrice = 0;
       items.forEach(item => {
@@ -167,6 +329,7 @@
       calculateChange();
     }
 
+    // 更新買十送一贈品區塊
     function updateGiftSection(giftCount) {
       const giftContainer = document.getElementById('gift-container');
       const giftSelects = document.getElementById('gift-selects');
@@ -236,11 +399,13 @@
       }
     }
 
+    // 更新選擇的贈品項目
     function updateGiftSelection(index, itemId) {
       selectedGifts[index] = itemId;
       updateSummaryDetail(selectedGifts.length);
     }
 
+    // 更新購物明細清單
     function updateSummaryDetail(giftCount) {
       const summaryList = document.getElementById('summary-list');
       const detailCountTag = document.getElementById('detail-count-tag');
@@ -272,6 +437,7 @@
       }
     }
 
+    // 計算實收與找零
     function calculateChange() {
       const cash = parseFloat(document.getElementById('cash-input').value) || 0;
       let totalPrice = 0;
@@ -287,6 +453,7 @@
       }
     }
 
+    // 重置表單
     function resetForm() {
       items.forEach(item => { state[item.id] = 0; });
       document.getElementById('cash-input').value = '';
@@ -295,13 +462,80 @@
       calculateTotal();
     }
 
+    // 完成結帳
     function completeOrder() {
-      if (parseInt(document.getElementById('total-qty').innerText, 10) === 0) { alert('尚未選擇任何商品！'); return; }
-      alert('訂單完成！清空畫面準備下一筆交易。');
+      if (parseInt(document.getElementById('total-qty').innerText, 10) === 0) {
+        showToast('尚未選擇任何商品！');
+        return;
+      }
+      showToast('訂單完成！清空畫面準備下一筆交易。');
       resetForm();
     }
 
+    // 開啟後台單價設定視窗
+    function openSettings() {
+      const listEl = document.getElementById('admin-price-list');
+      listEl.innerHTML = items.map(item => `
+        <div class="price-setting-row">
+          <span class="price-setting-name">${item.name}</span>
+          <div class="price-input-wrap">
+            <span>$</span>
+            <input type="number" min="1" step="1" class="price-setting-input" id="admin-price-${item.id}" value="${item.price}">
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('admin-modal').style.display = 'flex';
+    }
+
+    // 關閉後台單價設定視窗
+    function closeAdminModal() {
+      document.getElementById('admin-modal').style.display = 'none';
+    }
+
+    // 恢復預設單價（填入輸入框，點儲存或直接套用）
+    function restoreDefaultPrices() {
+      defaultItems.forEach(defItem => {
+        const input = document.getElementById(`admin-price-${defItem.id}`);
+        if (input) input.value = defItem.price;
+      });
+      showToast('已填入預設單價，請按「儲存設定」套用！');
+    }
+
+    // 儲存後台單價設定並即時重算前台
+    function saveAdminPrices() {
+      const newPrices = {};
+      for (const item of items) {
+        const input = document.getElementById(`admin-price-${item.id}`);
+        const val = parseInt(input.value, 10);
+        if (isNaN(val) || val < 1) {
+          showToast(`「${item.name}」的單價必須為大於 0 的整數！`);
+          input.focus();
+          return;
+        }
+        newPrices[item.id] = val;
+      }
+
+      // 更新記憶體中的單價
+      items.forEach(item => {
+        item.price = newPrices[item.id];
+      });
+
+      // 寫入 localStorage
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newPrices));
+      } catch (e) {
+        console.warn('無法寫入 localStorage:', e);
+      }
+
+      closeAdminModal();
+      renderMenu();
+      calculateTotal();
+      showToast('單價設定已儲存並更新！');
+    }
+
+    // 初始化渲染
     renderMenu();
   </script>
 </body>
 </html>
+```
